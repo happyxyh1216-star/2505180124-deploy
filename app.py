@@ -117,4 +117,8 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    import os
+
+    # 本地默认 5000；云平台（Render/云函数等）通过 PORT 指定端口，并需监听 0.0.0.0
+    port = int(os.environ.get("PORT", "5000"))
+    app.run(host="0.0.0.0", port=port, debug=False)
