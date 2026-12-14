@@ -1,0 +1,14 @@
+{
+  "document": "25ÁΩëÁªú2Áè≠-2505180124-Ë∞¢ÂÆáÊ∂µ-Êï∞ÊçÆÂ∫ìÂ∫îÁî®ÊäÄÊúØÊúüÊú´Â§ß‰Ωú‰∏ö.docx",
+  "signer": "Ë∞¢ÂÆáÊ∂µ",
+  "email": "2862586104@qq.com",
+  "serial": "486657984811392292685078982420230865301687176561",
+  "timestamp": "2026-12-14 20:01:09",
+  "algorithm": "RSA-2048 + SHA-256 + PKCS1v15",
+  "doc_sha256": "5d6840f126eb6f625e41ac7e1e1223d3727b23a4998cda7e6cdbadd136f5521e",
+  "signature_b64": "I/N2Zyj2OdRtVchOiE2NJNkNZ7t7rbusIJjYmxOCctG6FJR33P5jj1rFGsi954mYbeEcoxtiJky4YcLvliNrke43YNT4u0WU9L9VmViGtPXSDaeIlVJRxj821EBni8n+OAFcepoX4HDnkZ8vu5Ej6e48369wkLCGsFSq2qZG8+qzufrFz5PlFW6ZvrWsk8krW7Mp/Ke7HzA706ADsZMjUtdpxTaJicnd37ZkMIUgTPHoB5QxgHO4X6BQLYSdvghObYHmmsDah9VAR0xG0YDxPYsqQm7VtF5rU6h1pPD+9Fe0x45jpAvM6zorsxXzH0+tcmC05X8gEoSQggrAJG5oYg==",
+  "cert_pem": "-----BEGIN CERTIFICATE-----\nMIIDcTCCAlmgAwIBAgIUVT5/r9Ik5yKKWFy/zuAoGDnXDXEwDQYJKoZIhvcNAQEL\nBQAwTTELMAkGA1UEBhMCQ04xDzANBgNVBAoMBkxNVSBDQTEtMCsGA1UEAwwk6buO\n5piO6IGM5Lia5aSn5a2m6K+B5Lmm6aKB5Y+R5py65p6EMB4XDTI2MTIxNDEyMDEw\nOVoXDTI4MTIxMzEyMDEwOVowaDELMAkGA1UEBhMCQ04xDDAKBgNVBAoMA0xNVTEV\nMBMGA1UECwwMMjXnvZHnu5wy54+tMRIwEAYDVQQDDAnosKLlrofmtrUxIDAeBgkq\nhkiG9w0BCQEWETI4NjI1ODYxMDRAcXEuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOC\nAQ8AMIIBCgKCAQEA9lSNIWPxfuiPeQNgdg6rLA1gArtHmW+BYolkstFn/1p+KMuu\n+RBEu3HNkRAoEW7D4MTevnnyATZDJI7uDAcdKs98CSiJeNVTWyrDoMYMJ+zmsl17\n7n/0jQT1YPVwcnRyB6kul/cHylofcfSZfls98ybeBPYbHlpC9JTCYkAxo8JB/CIA\nKtCyrCSFnFNIZ9bQGYdiuoKPJg3+idNHnF+A88jsj89Pow3OXG0oQgc8FzJBJ8Av\n4UomOCNgK7gIY+MJM03+YiEezojs0scl8ZNcs4Kthm4J8m/S+GUQsrRqY8XxSyd5\nVMFf9pq+D5SC42j34RWAAVyHms/3liL2G9ImywIDAQABoy4wLDAMBgNVHRMBAf8E\nAjAAMBwGA1UdEQQVMBOBETI4NjI1ODYxMDRAcXEuY29tMA0GCSqGSIb3DQEBCwUA\nA4IBAQAyEyNSAmmlr/FmAbJPk0Ux8wC43mE+27LygHX8TeJ0tG+7swqFcg9tenmp\nwkKXgJREGVIFuhu9p1pTdpIEM0+o3IZic0Z32RTlWZ9Zl2YlnqGYz/U974P2Y/5K\nDLiprJFguXIQjY4Ja9ZxsPLqdrw2I1zjeRGmL//A3wus9BVdanm/sVId85bYTCzw\n5MjmnXGRUGoj/P8qCVKgohVsJuRsnS7mlDBR5CrYUzoYIvQfY6nLXN6xl9CrZSP3\ngP9QMoc2qTgD+zDBlmH0mBg5g1l/u0wIHb0kKraCn/b/WvUUQy+1+v+CUWyufuN/\nCaJjPahXAoP9852yH3lpvPkBJ6IT\n-----END CERTIFICATE-----\n"
+}
+---SIGNATURE---
+#Ûvg(ˆ9‘mU»NàMç$Ÿgª{≠ª¨ òÿõÇr—∫îw‹˛cèZ≈»ΩÁâòm·£b&L∏a¬Ôñ#këÓ7`‘¯ªEîÙøUôXÜ¥ı“ßàïRQ∆?6‘@gã…˛8\zö‡pÁëü/ªë#ÈÓ<ﬂØpê∞Ü∞T™⁄¶FÛÍ≥π˙≈œìÂnôæµ¨ì…+[≥)¸ßª0;”†±ì#R◊i≈6ââ…›ﬂ∂d0Ö LÒËî1Äs∏_†P-ÑùæNmÅÊö¿⁄á’@GLF—ÄÒ=ã*Bn’¥^kS®u§˛ÙW¥«éc§ÃÎ:+≥ÛO≠r`¥Â ÑêÇ
+¿$nhb

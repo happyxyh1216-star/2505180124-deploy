@@ -1,0 +1,99 @@
+=== BODY PARAGRAPHS (non-empty) ===
+[P1] style='Normal' :: 信息与电子工程学院计算机网络专业
+[P2] style='Normal' :: 2026-2027学年第一学期
+[P3] style='Normal' :: 数据库应用技术期末大作业
+[P4] style='Normal' :: 班级：        学号：       姓名
+[P5] style='Heading 1' :: 大作业题目与目标
+[P6] style='Normal' :: 开发一个用户注册登录授权系统，模拟用户注册、登录与基于角色的访问控制。系统包含 admin（管理员）、student（学生）、teacher（教师）三类业务角色：对应角色的用户登录成功后，弹窗显示业务角色表（role_i
+[P7] style='Heading 1' :: 提交要求
+[P8] style='Normal' :: 本答卷完成后必须提交到 https://113.47.14.174/ca/ 进行个人数字签名，用于验证本文件的来源真实性与完整性。获得的签名文件和本答卷都要上传到你的项目代码仓库。数字签名项评分依据：签名文件有效且与报告
+[P9] style='Normal' :: 本答卷、数字签名和所有项目代码须确保存放在“开发环境准备”中创建的AtomGit项目仓库（仓库名称类似 liming-university/你的学号）。
+[P10] style='Normal' :: 作业提交检查清单
+[P11] style='Heading 3' :: 数据库检查：使用客户端工具访问113.47.14.174:5432/school_exam下有你自己的模式sch_你的学号；展开你的模式，应能看到users、role_info两张表；
+[P12] style='Heading 3' :: 项目检查：访问https://atomgit.com/liming-university，应能看到以你的学号命名的项目目录，打开项目目录，应包含1分签名文档（.sig文件)和改名的本文档、你的项目代码。
+[P13] style='Heading 3' :: 为安全期间，完成的本文档还应发送到电子邮件99002571@qq.com。
+[P15] style='Heading 1' :: 部署与数据库环境说明
+[P16] style='Normal' :: 本大作业鼓励将开发完成的网站部署到自己的本地虚拟机或公网自行租用或找到的服务器（部署为选做项，详见下方说明）。但数据存储必须使用学校的服务器 113.47.14.174（openGauss 6.0，数据库系统管理员为 d
+[P17] style='Normal' :: 部署非评分项，仅作加分/选做处理。（即：不部署不影响本作业得分，各页面评分项在本机运行并截图。部署加分分值由教师按完成质量在 0～5 分范围内另行评定）
+[P18] style='Heading 1' :: 开发环境准备
+[P19] style='Heading 2' :: 加入黎明职业大学开发者项目
+[P21] style='Normal' :: 邀请人: walkthrough@walkthrough，邀请您成为 AtomGit 黎明职业大学 组织维护者
+[P22] style='Normal' :: 邀请链接: https://atomgit.com/invite/link/76b67e55cfea4093b309
+[P23] style='Normal' :: 过期时间: 2027-03-31
+[P24] style='Heading 2' :: 创建项目
+[P25] style='Normal' :: 项目名称：你的学号
+[P26] style='Normal' :: 目录名称：你的学号
+[P27] style='Normal' :: 其余选项：保持默认值
+[P28] style='Normal' :: 点击创建
+[P29] style='Heading 2' :: 加入校园计划获取访问令牌 Token（完整复制链接到浏览器地址栏）
+[P30] style='Normal' :: 如果是自己的笔记本电脑，则可以下载 AtomGit 客户端直接开发
+[P31] style='Normal' :: https://developer.huaweicloud.com/codeartsco.html?source=dmzntgwuni&sourcead=dmzntgwlvu
+[P32] style='Normal' :: 或在公共机房，直接使用在线开发工具
+[P33] style='Normal' :: https://devcloud.cn-north-4.huaweicloud.com/chat/home?source=dmzntgwuni&sourcead=dmzntgwlvu
+[P34] style='Normal' :: 在开发页面，点击连接AtomGit 仓库，选择浏览器授权，找到你自己的项目仓库开始开发
+[P35] style='Normal' :: 仓库的名称类似liming-university/你的学号
+[P36] style='Heading 2' :: 命名规范
+[P37] style='Normal' :: 模式名称：sch_你的学号；
+[P38] style='Normal' :: 数据库系统角色：r_你的班级字母缩写（r_nw2501 对应 25网络1班、r_nw2502 对应 25网络2班、r_nw2503 对应 25网络3班）（教师已创建）；
+[P39] style='Normal' :: 业务角色名称：（admin/student/teacher），请自行在自己的用户表增加 role 字段进行控制，不允许在数据库系统层面创建或使用数据库角色/授权来替代业务角色。
+[P40] style='Normal' :: 表命名：users（用户表）、role_info（业务角色表）。
+[P41] style='Heading 1' :: 系统功能要求
+[P42] style='Heading 2' :: 数据库表设计要求
+[P43] style='Normal' :: 系统数据表统一存放在本人模式（sch_学号）下，共设计 2 张表：用户表（users）和业务角色表（role_info），表结构要求如下：
+[P44] style='Heading 3' :: 用户表（users）：至少包含以下字段——用户名（VARCHAR(64)，主键）；密码（VARCHAR(100)，非空，存储 bcrypt 加盐哈希值；bcrypt 哈希值固定为 60 字符，禁止明文存储）；角色（VAR
+[P45] style='Heading 3' :: 业务角色表（role_info）：用于描述各类业务角色能做的事情，不要求实现具体的权限功能。至少包含以下字段——角色名（VARCHAR(32)，主键，取值为 admin / student / teacher）；描述信息
+[P46] style='Heading 3' :: 建表语句中须用 SQL 注释标明主键、CHECK 约束及密码加盐哈希字段（注：本设计两张表通过 role 字段与业务角色表逻辑关联，未设置数据库外键约束）；所有 SQL 须能在 openGauss 6.0 环境下直接执行
+[P48] style='Heading 2' :: 用户注册与登录
+[P49] style='Normal' :: 用户可在站点完成注册，填写用户名、密码并选择角色（admin / student / teacher）；注册信息写入数据库，密码须以 bcrypt 加盐哈希后存储；注册时须处理用户名重复的情况（如提示用户名已存在）。用户
+[P50] style='Heading 2' :: 角色登录弹窗与访问控制
+[P51] style='Normal' :: 系统根据登录用户的角色，登录成功后弹窗显示业务角色表（role_info）中对应的描述信息：admin 弹窗显示“系统用户，可以进行系统参数设置”；student 弹窗显示“学生用户，可以查看自己的信息”；teacher
+[P52] style='Heading 2' :: 预置初始用户与错误提示
+[P53] style='Normal' :: 系统须预置以下初始用户，密码统一为 Admin@123!（共 10 个字符，含结尾感叹号）：admin01（属于 admin）、student01（属于 student）、teacher01（属于 teacher）。登录
+[P54] style='Heading 1' :: 答题区
+[P55] style='Normal' :: 总分 100 分，其中数据库设计与实现 50 分、基本页面 40 分、数字签名 10 分。本作业围绕“用户注册登录授权系统”完成，请按下列各评分点给出的操作要求实现，并在对应提交栏中粘贴关键截图或填写相应代码；“得分”列
+[P56] style='Normal' :: 第一部分　数据库设计与实现（50 分）
+[P57] style='Normal' :: 本部分列出的为推荐操作方法，实际操作不限工具：使用命令行 gsql，或使用 DataKit / DBeaver 等图形化工具连接并操作数据库均可；本部分统一要求提交 SQL 代码及必要的文字说明，在“提交代码”列中填写对
+[P58] style='Normal' :: 第二部分　基本页面（40 分）
+[P59] style='Normal' :: 本部分每个评分项只需提供一个对应的页面（提交该页面截图和执行结果的证据共2张），只要有对应页面并能正常演示、且能与数据库完成真实交互。
+[P60] style='Normal' :: 评分总表
+[P61] style='Normal' :: 附加分：提供你的站点部署地址，如部署成功，总分适当加分0～5，但不超过100分。
+公网地址：
+[P62] style='Normal' :: 阅卷教师：　　　　　　　　　　总分：
+
+=== TABLE 0: 3 rows x 4 cols ===
+ R0: C0='课程名称' | C1='数据库应用技术' | C2='考核形式' | C3='期末大作业（综合项目开发）'
+ R1: C0='面向对象' | C1='2025级计算机网络专业' | C2='作业题目' | C3='用户注册登录授权系统'
+ R2: C0='考核环境' | C1='openGauss 6.0 + Python 3.x' | C2='总分' | C3='100 分'
+
+=== TABLE 1: 6 rows x 7 cols ===
+ R0: C0='评分项' | C1='分值' | C2='提交要求' | C3='推荐操作方法' | C4='你的代码（SQL）' | C5='执行结果\n（截屏或复制输出信息）' | C6='得分'
+ R1: C0='模式创建与设置' | C1='8' | C2='①CREATE SCHEMA sch_学号 语句；②SET SEARCH_PATH 语句（或' | C3='连接已由教师预先创建好的数据库 school_exam（113.47.14.174:5432' | C4='' | C5='' | C6=''
+ R2: C0='数据表结构设计' | C1='13' | C2='①用户表、业务角色表共两条 CREATE TABLE 语句（用 SQL 注释标明主键、加盐哈' | C3='在 sch_学号 模式下用 CREATE TABLE 创建用户表（users）、业务角色表（' | C4='' | C5='' | C6=''
+ R3: C0='基础数据录入' | C1='11' | C2='①用户表至少 3 条 INSERT 语句（含 admin01、student01、teach' | C3='用 INSERT 语句向用户表录入 admin01、student01、teacher01 ' | C4='' | C5='' | C6=''
+ R4: C0='数据库操作 SQL 代码' | C1='12' | C2='①注册 INSERT 语句；②登录验证 SELECT 语句；③修改密码或角色 UPDATE ' | C3='逐项列出各操作的 SQL 代码：用户注册 INSERT（4 分）；按用户名查询登录验证 SE' | C4='' | C5='' | C6=''
+ R5: C0='数据查询与一致性验证' | C1='6' | C2='①按用户名查询用户角色 SELECT SQL；②用户—角色描述 JOIN 查询 SQL；③数' | C3='按用户名查询角色验证登录身份（3 分）；用 JOIN 连接用户表与业务角色表，展示“用户—角' | C4='' | C5='' | C6=''
+
+=== TABLE 2: 7 rows x 6 cols ===
+ R0: C0='评分项' | C1='分值' | C2='提交要求' | C3='操作方法' | C4='你的截图（每格2张）' | C5='得分'
+ R1: C0='用户注册页面' | C1='8' | C2='提交注册页面截图 1 张' | C3='用 Python Web 框架（如 Flask）编写一个用户注册页面，填写用户名、密码并选择' | C4='' | C5=''
+ R2: C0='用户登录页面' | C1='8' | C2='提交登录页面截图 1 张。' | C3='编写一个用户登录页面，输入用户名和密码并提交。' | C4='' | C5=''
+ R3: C0='密码错误弹窗提示' | C1='6' | C2='提交弹窗提示截图 1 张。。' | C3='登录时密码输入错误，页面弹窗提示“用户名或密码错误”。' | C4='' | C5=''
+ R4: C0='admin 角色登录弹窗' | C1='6' | C2='提交该弹窗截图 1 张。。' | C3='admin01 登录后，弹窗显示业务角色表（role_info）中 admin 角色的描述信' | C4='' | C5=''
+ R5: C0='student 角色登录弹窗' | C1='6' | C2='提交该弹窗截图 1 张。' | C3='student01 登录后，弹窗显示业务角色表（role_info）中 student 角色' | C4='' | C5=''
+ R6: C0='teacher 角色登录弹窗' | C1='6' | C2='提交该弹窗截图 1 张。。' | C3='teacher01 登录后，弹窗显示业务角色表（role_info）中 teacher 角色' | C4='' | C5=''
+
+=== TABLE 3: 14 rows x 4 cols ===
+ R0: C0='部分' | C1='评分项' | C2='分值' | C3='得分'
+ R1: C0='基本页面 （40 分）' | C1='用户注册页面' | C2='8' | C3=''
+ R2: C0='基本页面 （40 分）' | C1='用户登录页面' | C2='8' | C3=''
+ R3: C0='基本页面 （40 分）' | C1='密码错误弹窗提示' | C2='6' | C3=''
+ R4: C0='基本页面 （40 分）' | C1='admin 角色登录弹窗' | C2='6' | C3=''
+ R5: C0='基本页面 （40 分）' | C1='student 角色登录弹窗' | C2='6' | C3=''
+ R6: C0='基本页面 （40 分）' | C1='teacher 角色登录弹窗' | C2='6' | C3=''
+ R7: C0='数据库设计与实现 （50 分）' | C1='模式创建与设置' | C2='8' | C3=''
+ R8: C0='数据库设计与实现 （50 分）' | C1='数据表结构设计' | C2='13' | C3=''
+ R9: C0='数据库设计与实现 （50 分）' | C1='基础数据录入' | C2='11' | C3=''
+ R10: C0='数据库设计与实现 （50 分）' | C1='数据库操作 SQL 代码' | C2='12' | C3=''
+ R11: C0='数据库设计与实现 （50 分）' | C1='数据查询与一致性验证' | C2='6' | C3=''
+ R12: C0='数字签名' | C1='数字签名文件提交与验证' | C2='10' | C3=''
+ R13: C0='项目评分' | C1='项目评分' | C2='100' | C3=''

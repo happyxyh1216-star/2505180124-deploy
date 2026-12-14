@@ -1,0 +1,70 @@
+
+========================================================================
+① 用户注册 INSERT（new_student，密码 bcrypt 加盐）
+------------------------------------------------------------------------
+SQL> INSERT INTO users (username, password, role) VALUES (%s, %s, %s);
+执行成功，影响行数: 1
+生成的哈希: $2b$12$NUMB2EZ6LyQSip5JAT3UDeFcaRCOXxxUIKVk9vsv3OiFDuuhzV68m
+
+========================================================================
+② 重复注册（再次插入 new_student，触发主键唯一约束）
+捕获 UniqueViolation -> 提示：用户名已存在
+数据库原始信息: duplicate key value violates unique constraint "users_pkey"
+
+========================================================================
+③ 登录验证 SELECT + bcrypt 密码校验（以 student01 为例）
+查询到: username=student01, role=student
+哈希: $2b$12$gbdzDyD1CsiUyqb3te.DOOkivMGdmP4npRnVRGGjyP/z4W7bgSIOe
+使用正确密码 'Admin@123!' 校验: True
+使用错误密码 'wrong-password' 校验: False  -> 页面提示“用户名或密码错误”
+
+========================================================================
+④-a 修改密码 UPDATE（new_student，新密码 NewPass@456 的哈希）
+------------------------------------------------------------------------
+SQL> UPDATE users SET password = %s WHERE username = %s;
+执行成功，影响行数: 1
+新哈希: $2b$12$JYn9HndSTXRkzjq0MRkUM.ukspkV4cvdwfNMbaoY3fSq2ckBLJL6O
+
+========================================================================
+④-b 修改角色 UPDATE（new_student: student -> teacher）
+------------------------------------------------------------------------
+SQL> UPDATE users SET role = %s WHERE username = %s;
+执行成功，影响行数: 1
+
+========================================================================
+④-c 改回角色 student
+------------------------------------------------------------------------
+SQL> UPDATE users SET role = %s WHERE username = %s;
+执行成功，影响行数: 1
+
+========================================================================
+④-d 角色描述信息修改 UPDATE（teacher 描述，更新为题目规定文案）
+------------------------------------------------------------------------
+SQL> UPDATE role_info SET description = %s WHERE role = %s;
+执行成功，影响行数: 1
+
+========================================================================
+⑤ 按用户名查询角色（student01）
+------------------------------------------------------------------------
+SQL> SELECT username, role FROM users WHERE username = %s;
+username | role
+student01 | student
+(1 行)
+
+========================================================================
+⑥ 用户—角色描述 JOIN 查询
+------------------------------------------------------------------------
+SQL> SELECT u.username, u.role, r.description FROM users u JOIN role_info r ON u.role = r.role ORDER BY u.username;
+username | role | description
+admin01 | admin | 系统用户，可以进行系统参数设置
+new_student | student | 学生用户，可以查看自己的信息
+student01 | student | 学生用户，可以查看自己的信息
+teacher01 | teacher | 教师用户，可以编辑学生的成绩
+(4 行)
+
+========================================================================
+⑦ 一致性验证：role 在 role_info 无描述的用户（期望 0 行）
+------------------------------------------------------------------------
+SQL> SELECT u.username, u.role FROM users u LEFT JOIN role_info r ON u.role = r.role WHERE r.role IS NULL;
+username | role
+(0 行)

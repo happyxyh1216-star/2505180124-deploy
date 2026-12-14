@@ -1,0 +1,82 @@
+@@1
+-- ① 创建本人模式（数据库 school_exam 由教师预建，无需建库）
+CREATE SCHEMA IF NOT EXISTS sch_2505180124;
+
+-- ② 设置当前会话搜索路径
+SET search_path TO sch_2505180124;
+
+-- ③ 验证搜索路径
+SHOW search_path;
+@@2
+-- 用户表 users
+CREATE TABLE sch_2505180124.users (
+    username VARCHAR(64)  PRIMARY KEY,                    -- 主键：用户名
+    password VARCHAR(100) NOT NULL,                       -- bcrypt 加盐哈希密码（固定60字符），禁止明文
+    role     VARCHAR(32)  NOT NULL
+               CHECK (role IN ('admin','student','teacher'))  -- CHECK：业务角色取值限定
+);
+COMMENT ON COLUMN sch_2505180124.users.username IS '用户名，主键';
+COMMENT ON COLUMN sch_2505180124.users.password IS 'bcrypt 加盐哈希值，非空，不存明文';
+COMMENT ON COLUMN sch_2505180124.users.role     IS '业务角色 admin/student/teacher，CHECK 限定';
+
+-- 业务角色表 role_info（通过 role 与 users 逻辑关联，不建物理外键）
+CREATE TABLE sch_2505180124.role_info (
+    role        VARCHAR(32)  PRIMARY KEY,                -- 主键：角色名
+    description VARCHAR(255) NOT NULL                    -- 角色描述信息
+);
+COMMENT ON COLUMN sch_2505180124.role_info.role        IS '角色名，主键';
+COMMENT ON COLUMN sch_2505180124.role_info.description IS '登录成功弹窗显示的角色描述';
+@@3
+-- 用户表初始数据：明文密码统一为 Admin@123!，因各自加盐不同，三个哈希互不相同
+INSERT INTO sch_2505180124.users (username, password, role) VALUES
+('admin01',   '$2b$12$8EoPsY1hyscbqipSdZR8QulBTrdhZcsL2MUvPTTkwYbo3vSB4buJu', 'admin'),
+('student01', '$2b$12$gbdzDyD1CsiUyqb3te.DOOkivMGdmP4npRnVRGGjyP/z4W7bgSIOe', 'student'),
+('teacher01', '$2b$12$TZEQQT5bVhEQGVyAlzeNoOJzZBtldyBCyiXE9kZtri3aiofJuLzG6', 'teacher');
+
+-- 业务角色表初始数据
+INSERT INTO sch_2505180124.role_info (role, description) VALUES
+('admin',   '系统用户，可以进行系统参数设置'),
+('student', '学生用户，可以查看自己的信息'),
+('teacher', '教师用户，可以编辑学生的成绩');
+
+-- 验证查询
+SELECT username, role FROM sch_2505180124.users ORDER BY username;
+SELECT role, description FROM sch_2505180124.role_info ORDER BY role;
+@@4
+-- ① 用户注册 INSERT（密码为 bcrypt 加盐哈希，非明文）
+INSERT INTO users (username, password, role)
+VALUES ('new_student',
+        '$2b$12$NUMB2EZ6LyQSip5JAT3UDeFcaRCOXxxUIKVk9vsv3OiFDuuhzV68m',
+        'student');
+-- 用户名重复时触发 users_pkey 唯一约束冲突，后端提示“用户名已存在”。
+
+-- ② 登录验证 SELECT：按用户名取出哈希与角色，密码由应用 bcrypt 校验
+SELECT username, password, role FROM users WHERE username = 'student01';
+
+-- ③ 修改密码 UPDATE（新密码同样存 bcrypt 哈希）
+UPDATE users
+SET password = '$2b$12$JYn9HndSTXRkzjq0MRkUM.ukspkV4cvdwfNMbaoY3fSq2ckBLJL6O'
+WHERE username = 'new_student';
+
+-- 修改角色 UPDATE
+UPDATE users SET role = 'teacher' WHERE username = 'new_student';
+
+-- ④ 角色描述信息修改 UPDATE
+UPDATE role_info
+SET description = '教师用户，可以编辑学生的成绩'
+WHERE role = 'teacher';
+@@5
+-- ① 按用户名查询角色（确定登录身份）
+SELECT username, role FROM users WHERE username = 'student01';
+
+-- ② 用户—角色描述 JOIN 查询
+SELECT u.username, u.role, r.description
+FROM users u
+JOIN role_info r ON u.role = r.role
+ORDER BY u.username;
+
+-- ③ 一致性验证：查找在 role_info 中没有对应描述的用户（期望 0 行）
+SELECT u.username, u.role
+FROM users u
+LEFT JOIN role_info r ON u.role = r.role
+WHERE r.role IS NULL;

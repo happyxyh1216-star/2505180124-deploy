@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计算机网络技术专业 · 文档数字签名服务</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:"Microsoft YaHei",sans-serif; background:#f0f2f5; color:#333; }
+header { background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:30px 20px; text-align:center; }
+header h1 { font-size:24px; margin-bottom:8px; }
+header p { font-size:14px; opacity:.9; }
+.nav { display:flex; justify-content:center; gap:10px; margin-top:16px; flex-wrap:wrap; }
+.nav a { color:#fff; text-decoration:none; padding:8px 22px; border-radius:20px; font-size:14px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.35); }
+.nav a:hover { background:rgba(255,255,255,.3); }
+.nav a.active, .nav a[aria-current="page"] { background:#fff; color:#667eea; font-weight:600; }
+.container { max-width:900px; margin:30px auto; padding:0 20px; }
+.card { background:#fff; border-radius:12px; padding:24px; margin-bottom:20px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+.card h2 { font-size:18px; margin-bottom:16px; color:#667eea; border-bottom:2px solid #f0f0f0; padding-bottom:8px; }
+.form-group { margin-bottom:14px; }
+.form-group label { display:block; font-size:14px; margin-bottom:4px; font-weight:500; }
+.form-group input, .form-group select { width:100%; padding:8px 12px; border:1px solid #ddd; border-radius:6px; font-size:14px; }
+.btn { padding:12px 32px; background:#667eea; color:#fff; border:none; border-radius:8px; font-size:15px; cursor:pointer; }
+.btn:hover { background:#5568d3; }
+.btn-green { background:#2e7d32; }
+.btn-red { background:#c62828; }
+.note { background:#e3f2fd; border-radius:8px; padding:12px 16px; font-size:13px; color:#1565c0; margin-bottom:14px; }
+.success { background:#e8f5e9; border-radius:8px; padding:12px 16px; font-size:13px; color:#2e7d32; margin-bottom:14px; }
+.error { background:#fce4ec; border-radius:8px; padding:12px 16px; font-size:13px; color:#c62828; margin-bottom:14px; }
+footer { text-align:center; padding:20px; color:#999; font-size:13px; }
+.steps { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.step { flex:1; min-width:180px; background:#f8f9fa; border-radius:8px; padding:12px; text-align:center; font-size:13px; color:#555; }
+.step b { color:#667eea; }
+.modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.5); z-index:1000; display:flex; align-items:center; justify-content:center; }
+.modal { background:#fff; border-radius:12px; padding:28px; max-width:520px; width:90%; max-height:90vh; overflow-y:auto; box-shadow:0 8px 32px rgba(0,0,0,.2); position:relative; }
+.modal.modal-success { border-top:4px solid #2e7d32; }
+.modal.modal-success h3 { color:#2e7d32; }
+.modal.modal-error { border-top:4px solid #c62828; }
+.modal.modal-error h3 { color:#c62828; }
+.modal.modal-loading { border-top:4px solid #667eea; }
+.modal.modal-loading h3 { color:#667eea; }
+.modal h3 { font-size:18px; margin-bottom:16px; color:#333; }
+.modal-close { position:absolute; top:10px; right:16px; font-size:26px; cursor:pointer; color:#999; line-height:1; }
+.modal-close:hover { color:#333; }
+.modal-body { font-size:14px; line-height:1.9; color:#555; }
+.modal-body .row { margin-bottom:6px; }
+.modal-body .label { display:inline-block; width:110px; color:#888; }
+</style>
+</head>
+<body>
+<header>
+<h1>计算机网络技术专业 · 文档数字签名服务</h1>
+<p>上传文档，自动生成证书并签名，一键下载</p>
+<nav class="nav" aria-label="主导航">
+<a href="/ca/" class="nav-link active" aria-current="page">首页</a>
+<a href="/ca/admin" class="nav-link">管理</a>
+</nav>
+</header>
+<div class="container">
+
+
+
+<div class="card">
+<h2>一键签名</h2>
+<div class="steps">
+<div class="step"><b>步骤1</b><br>填写姓名邮箱</div>
+<div class="step"><b>步骤2</b><br>上传文档</div>
+<div class="step"><b>步骤3</b><br>自动生成证书</div>
+<div class="step"><b>步骤4</b><br>自动签名并下载</div>
+</div>
+<div class="note">填写姓名和邮箱，上传文档后点击"签名并下载"。系统将自动为你生成个人数字证书，并用该证书对文档进行数字签名，签名文件自动下载。签名文件(.sig)中已内嵌证书，验证时只需上传原文档和签名文件即可。</div>
+<form action="/ca/quick-sign" method="post" enctype="multipart/form-data">
+<div class="form-group"><label>姓名 *</label><input name="name" required placeholder="张三"></div>
+<div class="form-group"><label>邮箱 *</label><input name="email" type="email" required placeholder="zhangsan@lmu.edu.cn"></div>
+<div class="form-group"><label>部门/班级 *</label><select name="dept" required><option value="">请选择班级</option><option>25网络1班</option><option>25网络2班</option><option>25网络3班</option></select></div>
+<div class="form-group"><label>选择文档 *</label><input name="document" type="file" required></div>
+<button class="btn btn-green" type="submit">签名并下载</button>
+</form>
+</div>
+
+<div class="card">
+<h2>验证签名</h2>
+<div class="note">上传原始文档和签名文件(.sig)，验证签名是否有效。签名文件中已内嵌签名者证书，无需单独提供。</div>
+<form action="/ca/quick-verify" method="post" enctype="multipart/form-data">
+<div class="form-group"><label>验证人姓名 *</label><input name="verifier_name" id="verifierName" required placeholder="验证人姓名"></div>
+<div class="form-group"><label>验证人邮箱</label><input name="verifier_email" type="email" placeholder="verifier@lmu.edu.cn"></div>
+<div class="form-group"><label>验证人班级</label><select name="verifier_dept"><option value="">请选择班级</option><option>25网络1班</option><option>25网络2班</option><option>25网络3班</option></select></div>
+<div class="form-group"><label>原始文档 *</label><input name="document" type="file" required></div>
+<div class="form-group"><label>签名文件 (.sig) *</label><input name="sigfile" type="file" required accept=".sig"></div>
+<button class="btn" id="verifyBtn" type="submit">验证签名</button>
+</form>
+</div>
+
+<div class="card">
+<h2>下载CA根证书</h2>
+<div class="note">CA根证书用于验证所有由本系统签发的个人证书。</div>
+<a class="btn" href="/ca/download-ca">下载 CA 根证书 (ca_cert.pem)</a>
+</div>
+
+</div>
+<footer>计算机网络技术专业 · 文档数字签名服务 · 113.47.14.174</footer>
+
+<div class="modal-overlay" id="verifyModalOverlay" style="display:none;" onclick="closeVerifyModal()">
+<div class="modal" id="verifyModal" onclick="event.stopPropagation()">
+<span class="modal-close" onclick="closeVerifyModal()">&times;</span>
+<h3 id="modalTitle">签名验证结果</h3>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+
+<script>
+var PENDING_VERIFY = null;
+
+function escapeHtml(text) {
+  if (text === null || text === undefined) return '';
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function setModalState(state) {
+  var modal = document.getElementById('verifyModal');
+  if (!modal) return;
+  modal.classList.remove('modal-success', 'modal-error', 'modal-loading');
+  if (state) modal.classList.add('modal-' + state);
+}
+
+function setVerifyBtnBusy(busy) {
+  var btn = document.getElementById('verifyBtn');
+  if (!btn) return;
+  btn.disabled = busy;
+  btn.textContent = busy ? '验证中…' : '验证签名';
+}
+
+function openVerifyModal() {
+  var overlay = document.getElementById('verifyModalOverlay');
+  if (overlay) overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVerifyModal() {
+  var overlay = document.getElementById('verifyModalOverlay');
+  if (overlay) overlay.style.display = 'none';
+  setModalState('');
+  document.body.style.overflow = '';
+  var form = document.querySelector('form[action="/ca/quick-verify"]');
+  if (form) {
+    var first = form.querySelector('input[type="file"]');
+    if (first && first.focus) first.focus();
+  }
+}
+
+function showVerifyLoading() {
+  var title = document.getElementById('modalTitle');
+  var body = document.getElementById('modalBody');
+  if (title) title.innerHTML = '正在验证签名…';
+  if (body) body.innerHTML = '<div class="row">正在校验文档哈希、签名值、证书有效期与 CA 签发链，请稍候…</div>';
+  setModalState('loading');
+  openVerifyModal();
+  setVerifyBtnBusy(true);
+}
+
+function renderVerifyResult(data) {
+  if (!data) data = { success: false, error: '验证请求未返回结果' };
+  var title = document.getElementById('modalTitle');
+  var body = document.getElementById('modalBody');
+  if (data.success) {
+    title.innerHTML = '✅ 签名验证通过';
+    body.innerHTML =
+      '<div class="row"><span class="label">签名者：</span>' + escapeHtml(data.signer) + '</div>' +
+      '<div class="row"><span class="label">邮箱：</span>' + escapeHtml(data.email) + '</div>' +
+      '<div class="row"><span class="label">签名时间：</span>' + escapeHtml(data.timestamp) + '</div>' +
+      '<div class="row"><span class="label">签名算法：</span>' + escapeHtml(data.algorithm) + '</div>' +
+      '<div class="row"><span class="label">文档SHA-256：</span>' + escapeHtml(data.doc_sha256_prefix) + '...</div>' +
+      '<div class="row"><span class="label">证书有效期：</span>' + (data.cert_valid ? '有效' : '已过期') + '</div>' +
+      '<div class="row"><span class="label">CA验证：</span>' + (data.ca_verified ? '通过（由 LMU CA 签发）' : '未通过') + '</div>' +
+      '<div class="row"><span class="label">文档完整性：</span>' + (data.doc_integrity ? '✅ 匹配' : '❌ 不匹配') + '</div>';
+    setModalState('success');
+  } else {
+    title.innerHTML = '❌ 签名验证失败';
+    body.innerHTML = '<div class="row">' + escapeHtml(data.error || '未知错误') + '</div>';
+    setModalState('error');
+  }
+  openVerifyModal();
+}
+
+(function bindVerifyForm() {
+  var form = document.querySelector('form[action="/ca/quick-verify"]');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var nameInput = form.querySelector('input[name="verifier_name"]');
+    if (nameInput && !nameInput.value.trim()) {
+      renderVerifyResult({ success: false, error: '请填写验证人姓名' });
+      nameInput.focus();
+      return;
+    }
+    var docInput = form.querySelector('input[name="document"]');
+    var sigInput = form.querySelector('input[name="sigfile"]');
+    if (!docInput || !sigInput || !docInput.files.length || !sigInput.files.length) {
+      renderVerifyResult({ success: false, error: '请提供原始文档和签名文件' });
+      return;
+    }
+    if (form.dataset.submitting === '1') return;
+    form.dataset.submitting = '1';
+    showVerifyLoading();
+    fetch('/ca/quick-verify', { method: 'POST', body: new FormData(form) })
+      .then(function(r) {
+        if (!r.ok) {
+          return { success: false, error: '请求失败: HTTP ' + r.status };
+        }
+        return r.json().catch(function() {
+          return { success: false, error: '请求失败: 响应不是有效的 JSON' };
+        });
+      })
+      .then(function(data) { renderVerifyResult(data); })
+      .catch(function(err) {
+        renderVerifyResult({ success: false, error: '请求失败: ' + (err && err.message ? err.message : err) });
+      })
+      .finally(function() {
+        form.dataset.submitting = '0';
+        setVerifyBtnBusy(false);
+      });
+  });
+})();
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var overlay = document.getElementById('verifyModalOverlay');
+    if (overlay && overlay.style.display === 'flex') closeVerifyModal();
+  }
+});
+
+window.onload = function() {
+  if (PENDING_VERIFY) renderVerifyResult(PENDING_VERIFY);
+};
+</script>
+</body>
+</html>

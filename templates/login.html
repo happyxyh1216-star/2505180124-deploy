@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="brand">
+    <div class="logo">登</div>
+    <h1>用户登录</h1>
+    <p>用户注册登录授权系统 · openGauss</p>
+  </div>
+  <form method="post" action="{{ url_for('login') }}">
+    <div class="form-item">
+      <label for="username">用户名</label>
+      <input id="username" name="username" type="text" placeholder="请输入用户名"
+             value="{{ username or '' }}" autocomplete="username" required>
+    </div>
+    <div class="form-item">
+      <label for="password">密码</label>
+      <input id="password" name="password" type="password" placeholder="请输入密码"
+             autocomplete="current-password" required>
+    </div>
+    <button class="btn" type="submit">登 录</button>
+  </form>
+  <div class="switch">还没有账号？<a href="{{ url_for('register') }}">立即注册</a></div>
+</div>
+{% endblock %}

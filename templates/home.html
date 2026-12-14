@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card wide">
+  <div class="hello">
+    <div class="avatar">{{ username[0]|upper }}</div>
+    <h2>欢迎，{{ username }}</h2>
+    <span class="badge">{{ role_name }}（{{ role }}）</span>
+    <div class="desc-box">
+      <b>角色描述（来自 role_info 表）：</b><br>
+      {{ description }}
+    </div>
+    <a class="logout" href="{{ url_for('logout') }}">退出登录</a>
+  </div>
+</div>
+{% endblock %}
